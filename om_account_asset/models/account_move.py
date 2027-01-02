@@ -46,6 +46,7 @@ class AccountMove(models.Model):
         for line in self.filtered(lambda m: m.move_type in ('in_invoice', 'in_refund')).invoice_line_ids:
             if not line.asset_category_id:
                 line._set_account_asset_category()
+        self.filtered(lambda m: m.move_type == 'out_invoice').invoice_line_ids._set_revenue_category_account()
         result = super(AccountMove, self).action_post()
         # a vendor refund of an asset creates a negative asset, depreciated the other way round; the customer credit
         # notes keep the category of the reversed lines but do not create deferred revenues
@@ -147,6 +148,21 @@ class AccountMoveLine(models.Model):
                 category = line.account_id.with_company(line.company_id or line.move_id.company_id).asset_category_id
                 if category:
                     line.asset_category_id = category
+
+    def _set_revenue_category_account(self):
+        """ Book the customer invoice lines of a revenue recognition category on the account of the category, as
+        the form does, also the lines made by code, imported or invoiced from a sales order: the category recognises
+        their revenue from that account, period by period. Left on a revenue account, the revenue would be booked
+        by the invoice and recognised again by the category. """
+        for line in self:
+            category = line.asset_category_id
+            if line.display_type == 'product' and category.type == 'sale' \
+                    and line.account_id != category.account_asset_id:
+                # the account alone would compute the analytic distribution again, over the one of the user
+                line.write({
+                    'account_id': category.account_asset_id.id,
+                    'analytic_distribution': line.analytic_distribution,
+                })
 
     def _get_asset_creation(self):
         """ :return: (confirm, per unit) of the assets of the line: as the account of the line says when its category
