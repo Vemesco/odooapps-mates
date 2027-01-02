@@ -5,7 +5,8 @@
     'category': 'Marketing',
     'description': 'Send and receive WhatsApp messages in Odoo through the official WhatsApp Cloud API of Meta: '
                    'templates with PDFs, automation rules, conversations in Discuss, from the server.',
-    'summary': 'WhatsApp Cloud API, Meta WhatsApp, WhatsApp Business API, WhatsApp Automation, WhatsApp Invoice',
+    'summary': 'Odoo WhatsApp Connector, WhatsApp Cloud API, Meta WhatsApp, WhatsApp Business API, WhatsApp '
+               'Automation, WhatsApp Invoice',
     'maintainer': 'Odoo Mates',
     'support': 'odoomates@gmail.com',
     'license': 'LGPL-3',

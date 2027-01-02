@@ -206,7 +206,7 @@ msgstr ""
 #. module: om_website_helpdesk
 #: model:ir.module.module,summary:base.module_om_website_helpdesk
 msgid ""
-"Helpdesk ticket form on your website: a Help page with the teams, a ticket "
+"Website helpdesk management: a Help page with the teams, a helpdesk ticket "
 "form per team with attachments, the ticket number on the confirmation page "
 "and a link to the portal"
 msgstr ""

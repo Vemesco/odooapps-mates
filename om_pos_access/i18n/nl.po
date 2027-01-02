@@ -97,8 +97,8 @@ msgstr "Alle betaalmethoden van de winkel"
 #. module: om_pos_access
 #: model:ir.module.module,summary:base.module_om_pos_access
 msgid ""
-"Restrict what each cashier may do in the Point of Sale: refunds, discounts, "
-"prices, cash, closing, customers, payment methods"
+"POS user restrict: limit what each cashier may do in the Point of Sale: "
+"refunds, discounts, prices, cash, closing, customers, payment methods"
 msgstr ""
 "Beperk wat elke kassier mag in de Kassa: terugbetalingen, kortingen, "
 "prijzen, contant geld, afsluiten, klanten, betaalmethoden"

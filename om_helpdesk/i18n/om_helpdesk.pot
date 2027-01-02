@@ -2477,7 +2477,7 @@ msgstr ""
 #. module: om_helpdesk
 #: model:ir.module.module,summary:base.module_om_helpdesk
 msgid ""
-"Helpdesk and customer support tickets: teams, email alias, automatic "
-"assignment, SLA policies, customer portal, ratings, canned responses, merge "
-"tickets and reports"
+"Helpdesk management and customer support tickets: teams, email alias, "
+"automatic assignment, SLA policies, customer portal, ratings, canned "
+"responses, merge tickets and reports"
 msgstr ""

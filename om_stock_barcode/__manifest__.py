@@ -2,9 +2,9 @@
     'name': 'Barcode Scanning for Inventory',
     'version': '18.0.1.0.4',
     'category': 'Inventory/Inventory',
-    'summary': 'Scan receipts, deliveries, internal transfers and inventory counts on a phone, a tablet '
-               'or a handheld scanner: lots, serial numbers, packages, locations, GS1 barcodes, camera '
-               'scanning, stock lookup',
+    'summary': 'Barcode scanner, barcode for Community: scan receipts, deliveries, internal transfers and inventory '
+               'counts on a phone, a tablet or a handheld scanner: lots, serial numbers, packages, locations, GS1 '
+               'barcodes, camera scanning, stock lookup',
     'description': 'A touch screen for the warehouse floor: scan an operation, a transfer, locations, '
                    'products, lots, serial numbers and packages, validate with backorders, count stock '
                    'and look up any barcode.',
