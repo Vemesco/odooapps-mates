@@ -2,18 +2,14 @@
 
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
-import { formatFloat, roundDecimals } from "@web/core/utils/numbers";
+import { roundDecimals } from "@web/core/utils/numbers";
 import { PosStore } from "@point_of_sale/app/store/pos_store";
 import { makeAwaitable } from "@point_of_sale/app/store/make_awaitable_dialog";
 import { NumberPopup } from "@point_of_sale/app/utils/input_popups/number_popup";
 import { OmStockDialog } from "@om_pos_stock_negative/app/stock_dialog/stock_dialog";
 
-const REFRESH_TIMEOUT = 4000;
-
 patch(PosStore.prototype, {
     async setup() {
-        // Stock and policy of the products, by id: never saved, always from the server.
-        this.omStock = { products: {}, kits: {}, location: "", canOverride: false, upToDate: false };
         this.omCheckingOrder = false;
         // The product being added, until its variant or its weight is known.
         this.omAdding = null;
@@ -28,123 +24,11 @@ patch(PosStore.prototype, {
             );
         };
         await super.setup(...arguments);
-        this.models["product.product"].addEventListener("create", ({ ids }) => {
-            const unknown = this.omGetStockableProductIds(ids).filter(
-                (id) => !(id in this.omStock.products) && !(id in this.omStock.kits)
-            );
-            if (unknown.length) {
-                this.omRefreshStock(unknown);
-            }
-        });
-        window.addEventListener("online", () => this.omRefreshStock());
     },
 
-    async afterProcessServerData() {
-        const result = await super.afterProcessServerData(...arguments);
-        this.omRefreshStock();
-        return result;
-    },
-
-    async postSyncAllOrders(orders) {
-        const result = await super.postSyncAllOrders(...arguments);
-        const products = new Set();
-        for (const order of orders) {
-            if (order.finalized) {
-                order.lines.forEach((line) => line.product_id && products.add(line.product_id.id));
-            }
-        }
-        if (products.size) {
-            this.omRefreshStock([...products]);
-        }
-        return result;
-    },
-
-    // ------------------------------------------------------------------
-    // Stock
-    // ------------------------------------------------------------------
-
-    omGetStockableProductIds(ids = null) {
-        const products = ids
-            ? ids.map((id) => this.models["product.product"].get(id)).filter(Boolean)
-            : this.models["product.product"].getAll();
-        return products.filter((product) => product.type === "consu").map((product) => product.id);
-    },
-
-    /**
-     * @returns {Promise<boolean>} whether the server answered
-     */
-    async omRefreshStock(productIds = this.omGetStockableProductIds()) {
-        if (this.config.om_negative_policy === "allow" && !this.config.om_negative_show_stock) {
-            return true;
-        }
-        let timeout;
-        try {
-            if (this.data.network.offline) {
-                throw new Error("offline");
-            }
-            const answer = this.data.call("pos.config", "om_negative_get_stock", [
-                [this.config.id],
-                productIds,
-            ]);
-            const result = await Promise.race([
-                answer,
-                new Promise((resolve, reject) => {
-                    timeout = setTimeout(() => reject(new Error("timeout")), REFRESH_TIMEOUT);
-                }),
-            ]);
-            const products = { ...this.omStock.products };
-            const kits = { ...this.omStock.kits };
-            for (const id of productIds) {
-                delete products[id];
-                delete kits[id];
-            }
-            this.omStock = {
-                products: Object.assign(products, result.products),
-                kits: Object.assign(kits, result.kits),
-                location: result.location || "",
-                canOverride: result.can_override,
-                upToDate: true,
-            };
-            return true;
-        } catch (error) {
-            // A sale never depends on this answer.
-            console.warn("The stock of the products could not be read", error);
-            this.omStock.upToDate = false;
-            return false;
-        } finally {
-            clearTimeout(timeout);
-        }
-    },
-
-    omFormatQuantity(quantity) {
-        const unit = this.models["decimal.precision"].find((dp) => dp.name === "Product Unit of Measure");
-        return formatFloat(quantity, { digits: [69, unit.digits], trailingZeros: false });
-    },
-
-    /**
-     * Stock of a product, or of all its variants when the user chooses one. For a kit, how many the stock of its
-     * components makes.
-     */
-    omGetProductStock(product) {
-        const variants = product.isConfigurable()
-            ? this.models["product.product"].filter(
-                  (variant) => variant.raw.product_tmpl_id === product.raw.product_tmpl_id
-              )
-            : [product];
-        let quantity = null;
-        for (const variant of variants) {
-            const data = this.omStock.products[variant.id];
-            const components = this.omStock.kits[variant.id];
-            if (data) {
-                quantity = (quantity || 0) + data.quantity;
-            } else if (components?.length) {
-                const kits = components.map(([id, perKit]) =>
-                    perKit ? this.omStock.products[id].quantity / perKit : Infinity
-                );
-                quantity = (quantity || 0) + Math.floor(Math.min(...kits) + 1e-6);
-            }
-        }
-        return quantity;
+    // The policy needs the stock, also when the cards do not show it.
+    get omNeedsStock() {
+        return super.omNeedsStock || this.config.om_negative_policy !== "allow";
     },
 
     // ------------------------------------------------------------------
@@ -255,7 +139,7 @@ patch(PosStore.prototype, {
     async omAskShortages(order, shortages) {
         const answer = await makeAwaitable(this.dialog, OmStockDialog, {
             shortages,
-            canOverride: Boolean(this.config.module_pos_hr || this.omStock.canOverride),
+            canOverride: Boolean(this.config.module_pos_hr || this.omStock.can_override),
             location: this.omStock.location,
             formatQuantity: (quantity) => this.omFormatQuantity(quantity),
         });
@@ -277,7 +161,7 @@ patch(PosStore.prototype, {
      */
     async omGetManagerName() {
         if (!this.config.module_pos_hr) {
-            return this.omStock.canOverride && this.user.name;
+            return this.omStock.can_override && this.user.name;
         }
         const cashier = this.get_cashier();
         if (cashier?._role === "manager") {

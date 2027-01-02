@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
-    <t t-name="om_pos_stock_negative.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+    <t t-name="om_pos_product_stock.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
         <xpath expr="//article" position="inside">
             <t t-set="omShown" t-value="this.omOnHand"/>
             <span t-if="omShown" t-out="omShown.text"
@@ -9,12 +9,12 @@
         </xpath>
     </t>
 
-    <t t-name="om_pos_stock_negative.ProductInfoPopup" t-inherit="point_of_sale.ProductInfoPopup" t-inherit-mode="extension">
+    <t t-name="om_pos_product_stock.ProductInfoPopup" t-inherit="point_of_sale.ProductInfoPopup" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('section-inventory-body')]" position="before">
             <t t-set="omShown" t-value="this.omOnHand"/>
             <div t-if="omShown" class="om-product-info-stock mt-2">
                 <i class="fa fa-circle me-1" t-att-class="omShown.isEmpty ? 'text-danger' : 'text-success'"/>
-                <span class="fw-bolder" t-out="omShown.text"/> <t t-out="omShown.unit"/> on hand in <t t-out="omShown.location"/>
+                <span class="fw-bolder" t-out="omShown.text"/> <t t-out="omShown.unit"/> <span t-out="omShown.label"/>
             </div>
         </xpath>
     </t>

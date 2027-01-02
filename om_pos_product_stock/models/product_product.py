@@ -4,7 +4,7 @@ from odoo import models
 class ProductProduct(models.Model):
     _inherit = 'product.product'
 
-    def _om_negative_get_components(self, company):
+    def _om_stock_get_components(self, company):
         """ What the kits among the products take from the stock.
 
         :return: dict {kit: {component: quantity for one kit, in the unit of the component}}

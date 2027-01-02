@@ -1,6 +1,6 @@
-======================================
-Negative Stock Control - Point of Sale
-======================================
+===========================
+POS Restrict Negative Stock
+===========================
 
 The negative stock control in the Point of Sale screen. The server never
 refuses an order that is paid and never stops the closing of a session.
@@ -10,9 +10,6 @@ Features
 
 * **Policy per Point of Sale**: follow the products, or always allow, warn or
   block.
-* **Stock on the product cards** and in the product information: what is on
-  hand in the location of the Point of Sale, less the paid orders whose stock
-  is updated at the closing. It can be hidden.
 * **Check** when a product is added, when a quantity is raised and before the
   payment, with the other open orders counted. Kits are checked by their
   components. A warning shows a message; a block opens a dialog.
@@ -37,7 +34,10 @@ Limits
 
 Depends
 =======
-[om_stock_negative] addon Odoo Mates, [point_of_sale] addon Odoo
+[om_stock_negative], [om_pos_product_stock], [point_of_sale] addons Odoo
+
+The stock on the product cards is in the app POS Product Stock (om_pos_product_stock), installed with this one.
+The check always uses the stock on hand of this Point of Sale, whatever the cards show.
 
 Installation
 ============

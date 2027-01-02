@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.om.pos.product.stock</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_inventory_section']" position="inside">
+                <setting id="om_show_stock" invisible="is_kiosk_mode"
+                         help="Show the stock quantity on the product cards.">
+                    <field name="pos_om_show_stock"/>
+                    <div class="content-group mt-2" invisible="not pos_om_show_stock">
+                        <div class="row">
+                            <label for="pos_om_show_stock_type" class="col-5"/>
+                            <field name="pos_om_show_stock_type" class="col-7" required="pos_config_id"/>
+                        </div>
+                        <div class="row">
+                            <label for="pos_om_show_stock_of" class="col-5"/>
+                            <field name="pos_om_show_stock_of" class="col-7" required="pos_config_id"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
