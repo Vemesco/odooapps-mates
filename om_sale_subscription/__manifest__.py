@@ -2,8 +2,9 @@
     'name': 'Subscriptions',
     'version': '18.0.1.0.4',
     'category': 'Sales/Subscriptions',
-    'summary': 'Recurring sales orders: subscription plans, recurring invoices, automatic payments, '
-               'upsell, renewal, pause and close, customer portal, MRR, ARR, churn and retention reports',
+    'summary': 'Subscription management with recurring sales orders: subscription plans, recurring invoices, '
+               'automatic payments, upsell, renewal, pause and close, customer portal, MRR, ARR, churn and retention '
+               'reports',
     'author': 'Odoo Mates',
     'maintainer': 'Odoo Mates',
     'support': 'odoomates@gmail.com',

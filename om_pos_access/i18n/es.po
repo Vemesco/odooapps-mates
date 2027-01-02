@@ -96,8 +96,8 @@ msgstr "Todos los métodos de pago de la tienda"
 #. module: om_pos_access
 #: model:ir.module.module,summary:base.module_om_pos_access
 msgid ""
-"Restrict what each cashier may do in the Point of Sale: refunds, discounts, "
-"prices, cash, closing, customers, payment methods"
+"POS user restrict: limit what each cashier may do in the Point of Sale: "
+"refunds, discounts, prices, cash, closing, customers, payment methods"
 msgstr ""
 "Limite lo que cada cajero puede hacer en el Punto de venta: reembolsos, "
 "descuentos, precios, efectivo, cierre, clientes, métodos de pago"

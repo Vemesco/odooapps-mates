@@ -85,8 +85,8 @@ msgstr "店铺的所有付款方式"
 #. module: om_pos_access
 #: model:ir.module.module,summary:base.module_om_pos_access
 msgid ""
-"Restrict what each cashier may do in the Point of Sale: refunds, discounts, "
-"prices, cash, closing, customers, payment methods"
+"POS user restrict: limit what each cashier may do in the Point of Sale: "
+"refunds, discounts, prices, cash, closing, customers, payment methods"
 msgstr "限制每位收银员在销售点中可以做的事：退款、折扣、价格、现金、关闭、客户、付款方式"
 
 #. module: om_pos_access

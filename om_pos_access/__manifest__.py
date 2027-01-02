@@ -3,7 +3,7 @@
     'version': '0.1.1',
     'author': 'Odoo Mates',
     'category': 'Sales/Point of Sale',
-    'summary': 'Restrict what each cashier may do in the Point of Sale: refunds, discounts, prices, '
+    'summary': 'POS user restrict: limit what each cashier may do in the Point of Sale: refunds, discounts, prices, '
                'cash, closing, customers, payment methods',
     'description': 'Completely free. Set on each user what they may not do in the Point of Sale: refunds, '
                    'discounts and a maximum discount, price changes and a maximum price cut, selling below cost, '

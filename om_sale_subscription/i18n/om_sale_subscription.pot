@@ -1860,9 +1860,9 @@ msgstr ""
 #. module: om_sale_subscription
 #: model:ir.module.module,summary:base.module_om_sale_subscription
 msgid ""
-"Recurring sales orders: subscription plans, recurring invoices, automatic "
-"payments, upsell, renewal, pause and close, customer portal, MRR, ARR, churn"
-" and retention reports"
+"Subscription management with recurring sales orders: subscription plans, "
+"recurring invoices, automatic payments, upsell, renewal, pause and close, "
+"customer portal, MRR, ARR, churn and retention reports"
 msgstr ""
 
 #. module: om_sale_subscription

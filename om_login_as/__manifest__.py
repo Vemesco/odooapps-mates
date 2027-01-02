@@ -6,8 +6,8 @@
     'description': 'Completely free. A Settings user signs in as another user in one click, works as them to '
                    'check or fix what they see, and comes back with "Back to me". Limited in time and logged. '
                    'Feedback is welcome.',
-    'summary': 'Login as User, Impersonate User, Switch User, Sign in as, Act as User, Support Login, '
-               'Become User, Sudo User',
+    'summary': 'Login as Any User, Login as User, Impersonate User, Switch User, Sign in as, Act as User, Support '
+               'Login, Become User, Sudo User',
     'maintainer': 'Odoo Mates',
     'support': 'odoomates@gmail.com',
     'license': 'LGPL-3',
