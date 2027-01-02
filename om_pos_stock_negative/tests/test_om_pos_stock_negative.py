@@ -34,7 +34,7 @@ class TestOmPosStockNegative(TestPoSCommon):
         return self.env['pos.order'].browse(self.env['pos.order'].sync_from_ui([data])['pos.order'][0]['id'])
 
     def _quantity(self, product=None):
-        stock, _kits = self.config._om_negative_get_stock(product or self.product)
+        stock, _kits = self.config._om_stock_get(product or self.product)
         return stock[product or self.product]['quantity']
 
     def _logs(self):
@@ -106,19 +106,20 @@ class TestOmPosStockNegative(TestPoSCommon):
 
     def test_stock_for_the_screen(self):
         ids = (self.product | self.other_product | self.service).ids
-        data = self.config.om_negative_get_stock(ids)
+        data = self.config.om_stock_get(ids)
         self.assertEqual(data['products'].keys(), {self.product.id, self.other_product.id}, "Only storable products")
         self.assertEqual(data['products'][self.product.id], {
-            'name': 'Water', 'unit': self.product.uom_id.name, 'quantity': 5, 'tolerance': 0, 'policy': 'block'})
+            'name': 'Water', 'unit': self.product.uom_id.name, 'quantity': 5, 'shown': 5,
+            'tolerance': 0, 'policy': 'block'})
         self.product.om_negative_policy = 'allow'
-        self.assertEqual(self.config.om_negative_get_stock(ids)['products'][self.product.id]['policy'], 'allow')
+        self.assertEqual(self.config.om_stock_get(ids)['products'][self.product.id]['policy'], 'allow')
         self.config.om_negative_policy = 'warn'
-        self.assertEqual(self.config.om_negative_get_stock(ids)['products'][self.product.id]['policy'], 'warn')
+        self.assertEqual(self.config.om_stock_get(ids)['products'][self.product.id]['policy'], 'warn')
         exception = self.env['om.stock.negative.exception'].create({
             'name': 'Go-live', 'date_end': fields.Date.context_today(self.product)})
-        self.assertEqual(self.config.om_negative_get_stock(ids)['products'][self.product.id]['policy'], 'allow')
+        self.assertEqual(self.config.om_stock_get(ids)['products'][self.product.id]['policy'], 'allow')
         exception.date_end -= timedelta(days=1)
-        self.assertEqual(self.config.om_negative_get_stock(ids)['products'][self.product.id]['policy'], 'warn')
+        self.assertEqual(self.config.om_stock_get(ids)['products'][self.product.id]['policy'], 'warn')
 
     def test_policy_of_the_pos_for_its_transfers(self):
         self.env.company.point_of_sale_update_stock_quantities = 'real'
@@ -142,7 +143,7 @@ class TestOmPosStockNegative(TestPoSCommon):
                 Command.create({'product_id': self.other_product.id, 'product_qty': 2}),
             ],
         })
-        data = self.config.om_negative_get_stock(kit.ids)
+        data = self.config.om_stock_get(kit.ids)
         self.assertEqual(dict(data['kits'][kit.id]), {self.product.id: 2, self.other_product.id: 1})
         self.assertNotIn(kit.id, data['products'])
         self.env.company.point_of_sale_update_stock_quantities = 'closing'

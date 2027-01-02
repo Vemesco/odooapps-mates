@@ -10,10 +10,6 @@
                          help="When an order takes more than the stock of the source location. A block can be overridden by a manager. Never blocks when the connection is lost or when the session is closed.">
                     <field name="pos_om_negative_policy" required="pos_config_id"/>
                 </setting>
-                <setting id="om_negative_show_stock" invisible="is_kiosk_mode"
-                         help="Show the stock of the source location on the product cards.">
-                    <field name="pos_om_negative_show_stock"/>
-                </setting>
             </xpath>
         </field>
     </record>

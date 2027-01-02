@@ -34,7 +34,7 @@ class PosOrder(models.Model):
                 needed[line.product_id] += line.qty
         if not needed:
             return
-        stock, kits = self.config_id._om_negative_get_stock(self.env['product.product'].union(*needed))
+        stock, kits = self.config_id._om_stock_get(self.env['product.product'].union(*needed))
         for kit, components in kits.items():
             quantity = needed.pop(kit, 0.0)
             for component, component_quantity in components.items():
