@@ -41,6 +41,9 @@ Scanning
 * GS1 barcodes read with the GS1 nomenclature of Odoo: product (GTIN), lot or
   serial number, expiration date and quantity in one scan.
 * Any barcode can also be typed.
+* Barcodes of the locations: set on the form or in the list of Inventory >
+  Configuration > Locations. The full name of a location, like ``WH/Stock/Shelf 1``,
+  is recognised too. Print the labels of the locations once they have a barcode.
 
 Inventory count
 ===============
