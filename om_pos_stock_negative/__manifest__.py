@@ -1,6 +1,6 @@
 {
     'name': 'POS Restrict Negative Stock - Warn or Block Out of Stock',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Sales/Point of Sale',
     'summary': 'Restrict out of stock products in the Point of Sale: a warning or a block when an order takes '
                'more than the stock, policy per POS, manager PIN override, kits, open orders counted, never '

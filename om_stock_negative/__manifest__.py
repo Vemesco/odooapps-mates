@@ -1,6 +1,6 @@
 {
     'name': 'Negative Stock Control',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Supply Chain/Inventory',
     'summary': 'Allow, warn or block negative stock per product, category, location, warehouse or company: '
                'one check of the whole transfer before validation, backorder for what is missing, other '
